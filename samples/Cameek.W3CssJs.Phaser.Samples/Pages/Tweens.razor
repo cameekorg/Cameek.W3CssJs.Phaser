@@ -1,0 +1,15 @@
+@page "/tweens"
+
+<PageTitle>Tweens · Phaser samples</PageTitle>
+<h1>Tweens</h1>
+<p class="intro">Race three markers over the same distance and duration. Their easing curves change how quickly they reach each point.</p>
+<GameStage Scene="tweens" Description="Three lanes comparing linear, sine and bounce easing.">
+    <label>Duration
+        <select name="duration">
+            <option value="800">0.8 seconds</option>
+            <option value="1600" selected>1.6 seconds</option>
+            <option value="3200">3.2 seconds</option>
+        </select>
+    </label>
+    <button type="button" data-race>Run comparison</button>
+</GameStage>

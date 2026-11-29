@@ -1,0 +1,25 @@
+@if (RendererInfo.IsInteractive)
+{
+    <phaser-demo data-scene="@Scene">
+        <div class="stage" data-stage role="img" aria-label="@Description"></div>
+        <fieldset disabled class="controls" aria-label="Scene controls">
+            @ChildContent
+        </fieldset>
+        <p class="scene-status" role="status">Loading scene…</p>
+    </phaser-demo>
+}
+else
+{
+    <div class="stage scene-loading" role="status">Starting scene…</div>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Scene { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Description { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public RenderFragment? ChildContent { get; set; }
+}

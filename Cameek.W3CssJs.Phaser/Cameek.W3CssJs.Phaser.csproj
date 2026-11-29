@@ -16,6 +16,7 @@
         <Description>Static Razor Class Library with Phaser (HTML5 Game Framework) assets for use in Blazor WebAssembly and Blazor Server apps.</Description>
         <PackageTags>blazor;phaser;html5-game;game-engine;razor-class-library;webassets</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/cameekorg/Cameek.W3CssJs.Phaser</RepositoryUrl>
         <PackageProjectUrl>https://github.com/cameekorg/Cameek.W3CssJs.Phaser</PackageProjectUrl>
         <IncludeSymbols>true</IncludeSymbols>
@@ -23,6 +24,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Content Remove="global.json" />
+        <None Update="README.md" Pack="true" PackagePath="/" />
+        <None Include="../LICENSE" Pack="true" PackagePath="/" />
         <SupportedPlatform Include="browser" />
     </ItemGroup>
 

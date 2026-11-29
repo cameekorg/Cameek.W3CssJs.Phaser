@@ -1,0 +1,21 @@
+@using Cameek.W3CssJs.Phaser.Samples
+@using Microsoft.AspNetCore.Components.Web
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <link href="_content/Cameek.W3CssJs.Phaser.Samples/samples.css" rel="stylesheet" />
+    <ImportMap />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <SampleRoutes HostingModel="Blazor Server" @rendermode="InteractiveServer" />
+    <script src="_content/Cameek.W3CssJs.Phaser/js/phaser.min.js"></script>
+    <script type="module" src="_content/Cameek.W3CssJs.Phaser.Samples/scenes.js"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+@inherits LayoutComponentBase
+
+<a class="skip-link" href="#main-content">Skip to scene</a>
+<header class="masthead">
+    <div class="shell masthead-inner">
+        <a class="brand" href="./">Phaser samples</a>
+        <span class="host">@HostingModel</span>
+    </div>
+</header>
+<div class="shell">
+    <nav class="scene-nav" aria-label="Scenes">
+        <NavLink href="" Match="NavLinkMatch.All">Steering</NavLink>
+        <NavLink href="physics">Arcade physics</NavLink>
+        <NavLink href="tweens">Tweens</NavLink>
+    </nav>
+    <main id="main-content" tabindex="-1">@Body</main>
+</div>
+
+@code {
+    [CascadingParameter(Name = "HostingModel")]
+    public string HostingModel { get; set; } = string.Empty;
+}

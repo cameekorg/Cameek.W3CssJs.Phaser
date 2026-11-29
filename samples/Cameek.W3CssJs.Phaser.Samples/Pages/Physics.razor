@@ -1,0 +1,16 @@
+@page "/physics"
+
+<PageTitle>Arcade physics · Phaser samples</PageTitle>
+<h1>Arcade physics</h1>
+<p class="intro">Drop pucks onto the platforms. Adjust gravity to see how Phaser’s Arcade bodies bounce and collide.</p>
+<GameStage Scene="physics" Description="Pucks bouncing between fixed platforms inside an enclosed arena.">
+    <label>Gravity
+        <select name="gravity">
+            <option value="180">Low</option>
+            <option value="440" selected>Standard</option>
+            <option value="800">High</option>
+        </select>
+    </label>
+    <button type="button" data-drop>Drop puck</button>
+    <button type="button" class="secondary" data-clear>Clear pucks</button>
+</GameStage>

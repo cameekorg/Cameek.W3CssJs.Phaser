@@ -5,6 +5,35 @@
 
 **Cameek.W3CssJs.Phaser** is a Razor Class Library (RCL) providing static assets (JavaScript) for [Phaser](https://phaser.io/), a popular HTML5 game framework. It makes it simple to add high-performance 2D games and interactive visualizations to your Blazor WebAssembly and Blazor Server applications.
 
+## Run the samples
+
+Open [Cameek.W3CssJs.Phaser.slnx](Cameek.W3CssJs.Phaser.slnx) with the .NET 10 SDK.
+The [.NET 8 library](Cameek.W3CssJs.Phaser/) provides the package assets. Both hosts use the
+[same Razor sample pages](samples/Cameek.W3CssJs.Phaser.Samples/Pages/). Steer a scene, explore Arcade Physics, and compare animation tweens.
+
+| Host | Project directory | Local address |
+| --- | --- | --- |
+| Interactive Blazor Server | [WebServer](samples/Cameek.W3CssJs.Phaser.Samples.WebServer/) | `http://localhost:5094` |
+| Standalone WebAssembly PWA | [WebAssembly](samples/Cameek.W3CssJs.Phaser.Samples.WebAssembly/) | `http://localhost:5038` |
+
+In either host directory run `dotnet run --configuration Release`, or `dotnet watch`
+for Hot Reload. Run67’s **Run** and **Run & Watch** favorites run the same commands.
+[Run67 project actions](.run67/README.md)
+
+To try the PWA offline, publish from the repository root:
+
+```sh
+dotnet publish samples/Cameek.W3CssJs.Phaser.Samples.WebAssembly -c Release -o artifacts/wasm
+```
+
+Serve `artifacts/wasm/wwwroot/` on localhost or HTTPS with an `index.html` fallback.
+Visit once online, wait for service worker activation, then disconnect and reload a
+sample page. The [WebAssembly Dockerfile](samples/Cameek.W3CssJs.Phaser.Samples.WebAssembly/Dockerfile)
+includes this routing setup. Build either host’s Dockerfile with the repository root as its context.
+
+To pack the library with its .NET 8 SDK, run `bash .scripts/pack-library.sh`
+from the repository root. Packages are written to `artifacts/nuget/`.
+
 ---
 
 ## ✨ Features
@@ -42,13 +71,13 @@ independent patch increments.
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Phaser --version 3.90.1
+dotnet add package Cameek.W3CssJs.Phaser --version 3.91.0
 ```
 
 Or reference directly in your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.90.1" />
+<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.91.0" />
 ```
 
 ---

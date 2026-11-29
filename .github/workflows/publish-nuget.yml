@@ -32,20 +32,23 @@ jobs:
           fi
 
       - name: ♻️ Restore dependencies
-        run: dotnet restore Cameek.W3CssJs.Phaser/Cameek.W3CssJs.Phaser.csproj
+        working-directory: Cameek.W3CssJs.Phaser
+        run: dotnet restore Cameek.W3CssJs.Phaser.csproj
 
       - name: 🔨 Build package
+        working-directory: Cameek.W3CssJs.Phaser
         run: >-
           dotnet build
           --configuration Release
-          Cameek.W3CssJs.Phaser/Cameek.W3CssJs.Phaser.csproj
+          Cameek.W3CssJs.Phaser.csproj
 
       - name: 📦 Pack NuGet package
+        working-directory: Cameek.W3CssJs.Phaser
         run: >-
           dotnet pack
           --configuration Release
-          Cameek.W3CssJs.Phaser/Cameek.W3CssJs.Phaser.csproj
-          --output ./nuget-packages
+          Cameek.W3CssJs.Phaser.csproj
+          --output ../nuget-packages
 
       - name: 🔑 Sign in to NuGet.org
         uses: NuGet/login@v1
