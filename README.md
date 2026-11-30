@@ -34,6 +34,19 @@ includes this routing setup. Build either host’s Dockerfile with the repositor
 To pack the library with its .NET 8 SDK, run `bash .scripts/pack-library.sh`
 from the repository root. Packages are written to `artifacts/nuget/`.
 
+## Private container images
+
+| Sample host | GHCR image |
+| --- | --- |
+| WebServer | `ghcr.io/cameekorg/cameek-w3cssjs-phaser-webserver-test` |
+| WebAssembly PWA | `ghcr.io/cameekorg/cameek-w3cssjs-phaser-webassembly-test` |
+
+Run **Publish private Phaser test images** from `main` in GitHub Actions for an image-only release.
+Pushing a `vMAJOR.MINOR.PATCH` tag matching the wrapper version triggers both the image and NuGet workflows.
+The image workflow tests each host on Linux x64, then publishes x64 and Arm64 images tagged with the
+wrapper version and `sha-<full Git commit>`. Both hosts listen on port `8080`.
+Sign in to GHCR with package read access to pull them. [Image workflow](.github/workflows/publish-test-images.yml)
+
 ---
 
 ## ✨ Features
@@ -71,13 +84,13 @@ independent patch increments.
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Phaser --version 3.91.0
+dotnet add package Cameek.W3CssJs.Phaser --version 3.91.1
 ```
 
 Or reference directly in your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.91.0" />
+<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.91.1" />
 ```
 
 ---
