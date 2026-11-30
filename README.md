@@ -44,7 +44,7 @@ from the repository root. Packages are written to `artifacts/nuget/`.
 Run **Publish private Phaser test images** from `main` in GitHub Actions for an image-only release.
 Pushing a `vMAJOR.MINOR.PATCH` tag matching the wrapper version triggers both the image and NuGet workflows.
 The image workflow tests each host on Linux x64, then publishes x64 and Arm64 images tagged with the
-wrapper version and `sha-<full Git commit>`. Both hosts listen on port `8080`.
+wrapper version and `sha-<full Git commit>`. For the newest stable Git tag, `:latest` points to the same image as the version tag. Both hosts listen on port `8080`.
 Sign in to GHCR with package read access to pull them. [Image workflow](.github/workflows/publish-test-images.yml)
 
 ---
@@ -84,13 +84,13 @@ independent patch increments.
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Phaser --version 3.91.1
+dotnet add package Cameek.W3CssJs.Phaser --version 3.91.2
 ```
 
 Or reference directly in your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.91.1" />
+<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.91.2" />
 ```
 
 ---
