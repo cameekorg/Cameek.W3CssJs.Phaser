@@ -1,14 +1,14 @@
 # Cameek.W3CssJs.Phaser
 
 ![NuGet](https://img.shields.io/nuget/v/Cameek.W3CssJs.Phaser?label=NuGet\&logo=nuget)
-![.NET](https://img.shields.io/badge/.NET-8.0-blue?logo=dotnet)
+![.NET](https://img.shields.io/badge/.NET-10.0-blue?logo=dotnet)
 
 **Cameek.W3CssJs.Phaser** is a Razor Class Library (RCL) providing static assets (JavaScript) for [Phaser](https://phaser.io/), a popular HTML5 game framework. It makes it simple to add high-performance 2D games and interactive visualizations to your Blazor WebAssembly and Blazor Server applications.
 
 ## Run the samples
 
 Open [Cameek.W3CssJs.Phaser.slnx](Cameek.W3CssJs.Phaser.slnx) with the .NET 10 SDK.
-The [.NET 8 library](Cameek.W3CssJs.Phaser/) provides the package assets. Both hosts use the
+The [.NET 10 library](Cameek.W3CssJs.Phaser/) provides the package assets. Both hosts use the
 [same Razor sample pages](samples/Cameek.W3CssJs.Phaser.Samples/Pages/). Steer a scene, explore Arcade Physics, and compare animation tweens.
 
 | Host | Project directory | Local address |
@@ -31,7 +31,7 @@ Visit once online, wait for service worker activation, then disconnect and reloa
 sample page. The [WebAssembly Dockerfile](samples/Cameek.W3CssJs.Phaser.Samples.WebAssembly/Dockerfile)
 includes this routing setup. Build either host’s Dockerfile with the repository root as its context.
 
-To pack the library with its .NET 8 SDK, run `bash .scripts/pack-library.sh`
+To pack the library with its .NET 10 SDK, run `bash .scripts/pack-library.sh`
 from the repository root. Packages are written to `artifacts/nuget/`.
 
 ## Private container images
@@ -84,13 +84,13 @@ independent patch increments.
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Phaser --version 3.91.2
+dotnet add package Cameek.W3CssJs.Phaser --version 3.91.3
 ```
 
 Or reference directly in your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.91.2" />
+<PackageReference Include="Cameek.W3CssJs.Phaser" Version="3.91.3" />
 ```
 
 ---
